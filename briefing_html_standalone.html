@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Briefing de Identidade Visual - Formulário Interativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Custom range slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-track {
+            background: #e5e7eb;
+            height: 12px;
+            border-radius: 6px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            cursor: pointer;
+            margin-top: -6px;
+        }
+        input[type="range"]::-moz-range-track {
+            background: #e5e7eb;
+            height: 12px;
+            border-radius: 6px;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            cursor: pointer;
+            border: none;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 min-h-screen">
+    <div id="app" class="p-6 max-w-6xl mx-auto"></div>
+
+    <script>
+        // Estado da aplicação
+        const state = {
+            activeTab: 'empresa',
+            formData: {
+                nomeMarca: '',
+                dataReuniao: '',
+                tipoServico: 'design',
+                oQueFaz: '',
+                segmento: '',
+                propositoExistir: '',
+                motivosAbrir: '',
+                significadoNome: '',
+                metodosProcessos: '',
+                posicionamentoPreco: '',
+                objetivoProjeto: '',
+                sucessoProjeto: '',
+                entregaRacional: '',
+                entregaEmocional: '',
+                marcaEspecial: '',
+                fraquezas: '',
+                publicoPerfil: '',
+                publicoComportamento: '',
+                publicoValores: '',
+                publicoEstilo: '',
+                publicoIdade: '',
+                publicoGenero: '',
+                publicoClasse: '',
+                publicoLocalizacao: '',
+                publicoOcupacao: '',
+                publicoTemores: '',
+                publicoProblemasAtuais: '',
+                publicoInsatisfacao: '',
+                publicoComoPoderiaMelhorar: '',
+                principalDor: '',
+                atributos: {
+                    seria_divertida: 50,
+                    acessivel_exclusiva: 50,
+                    tradicional_moderna: 50,
+                    feminina_masculina: 50,
+                    jovem_madura: 50,
+                    discreta_ousada: 50,
+                    tecnica_intuitiva: 50,
+                    corporativa_descontraida: 50,
+                    luxuosa_popular: 50,
+                    artesanal_industrial: 50,
+                    delicada_robusta: 50,
+                    rebelde_disciplinada: 50
+                },
+                atributo1: '',
+                atributo2: '',
+                atributo3: '',
+                percepcaoDesejada: '',
+                percepcaoEvitar: '',
+                marcaComoPessoa: '',
+                aplicacoesDigitais: ['', '', '', '', ''],
+                aplicacoesImpressas: ['', '', '', '', ''],
+                locaisMaiorVisibilidade: '',
+                consideracoesDesign: '',
+                coresDesejadas: '',
+                coresEvitar: '',
+                elementosEvitar: '',
+                concorrentesDiretos: ['', '', ''],
+                maioresPlayers: '',
+                diferenciais: '',
+                marcasAdmiradas: '',
+                marcasSegmento: '',
+                oportunidades: '',
+                arquetipoSelecionado: '',
+                fraseManifesto: '',
+                observacoesGerais: ''
+            }
+        };
+
+        // Carregar dados salvos do localStorage
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem('briefingData');
+            if (saved) {
+                try {
+                    state.formData = JSON.parse(saved);
+                } catch (e) {
+                    console.error('Erro ao carregar dados salvos:', e);
+                }
+            }
+        }
+
+        // Salvar no localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('briefingData', JSON.stringify(state.formData));
+        }
+
+        // Atualizar campo
+        function updateField(field, value) {
+            if (field.includes('.')) {
+                const [parent, child] = field.split('.');
+                state.formData[parent][child] = value;
+            } else {
+                state.formData[field] = value;
+            }
+            saveToLocalStorage();
+            render();
+        }
+
+        // Atualizar array
+        function updateArray(field, index, value) {
+            state.formData[field][index] = value;
+            saveToLocalStorage();
+            render();
+        }
+
+        // Exportar dados
+        function exportarDados() {
+            const texto = `
+BRIEFING DE IDENTIDADE VISUAL
+===============================
+
+DADOS DA EMPRESA
+-----------------
+Marca: ${state.formData.nomeMarca}
+Data: ${state.formData.dataReuniao}
+Tipo: ${state.formData.tipoServico === 'design' ? 'Design' : 'Redesign'}
+
+O QUE FAZ:
+${state.formData.oQueFaz}
+
+SEGMENTO:
+${state.formData.segmento}
+
+POR QUE EXISTE (PROPÓSITO):
+${state.formData.propositoExistir}
+
+MOTIVOS DE ABERTURA:
+${state.formData.motivosAbrir}
+
+SIGNIFICADO DO NOME:
+${state.formData.significadoNome}
+
+COMO FAZ:
+${state.formData.metodosProcessos}
+
+POSICIONAMENTO DE PREÇO:
+${state.formData.posicionamentoPreco}
+
+OBJETIVOS DO PROJETO:
+${state.formData.objetivoProjeto}
+
+O QUE É SUCESSO:
+${state.formData.sucessoProjeto}
+
+DIFERENCIAIS
+------------
+Entrega Racional: ${state.formData.entregaRacional}
+Entrega Emocional: ${state.formData.entregaEmocional}
+O que torna a marca especial: ${state.formData.marcaEspecial}
+Fraquezas: ${state.formData.fraquezas}
+
+PÚBLICO-ALVO
+------------
+Perfil: ${state.formData.publicoPerfil}
+Comportamento: ${state.formData.publicoComportamento}
+Valores: ${state.formData.publicoValores}
+Estilo: ${state.formData.publicoEstilo}
+
+Demografia:
+- Idade: ${state.formData.publicoIdade}
+- Gênero: ${state.formData.publicoGenero}
+- Classe: ${state.formData.publicoClasse}
+- Localização: ${state.formData.publicoLocalizacao}
+- Ocupação: ${state.formData.publicoOcupacao}
+
+DORES DO PÚBLICO:
+Temores: ${state.formData.publicoTemores}
+Problemas atuais: ${state.formData.publicoProblemasAtuais}
+Insatisfação: ${state.formData.publicoInsatisfacao}
+Como melhorar: ${state.formData.publicoComoPoderiaMelhorar}
+Principal dor resolvida: ${state.formData.principalDor}
+
+ATRIBUTOS DA MARCA
+------------------
+Termômetro de Atributos:
+${Object.entries(state.formData.atributos).map(([key, value]) => {
+    const labels = {
+        seria_divertida: ['Séria', 'Divertida'],
+        acessivel_exclusiva: ['Acessível', 'Exclusiva'],
+        tradicional_moderna: ['Tradicional', 'Moderna'],
+        feminina_masculina: ['Feminina', 'Masculina'],
+        jovem_madura: ['Jovem', 'Madura'],
+        discreta_ousada: ['Discreta', 'Ousada'],
+        tecnica_intuitiva: ['Técnica', 'Intuitiva'],
+        corporativa_descontraida: ['Corporativa', 'Descontraída'],
+        luxuosa_popular: ['Luxuosa', 'Popular'],
+        artesanal_industrial: ['Artesanal', 'Industrial'],
+        delicada_robusta: ['Delicada', 'Robusta'],
+        rebelde_disciplinada: ['Rebelde', 'Disciplinada']
+    };
+    return `  ${labels[key][0]} ◄─${value > 50 ? '─'.repeat(Math.floor((value-50)/2)) : ''}●${value < 50 ? '─'.repeat(Math.floor((50-value)/2)) : ''}─► ${labels[key][1]} (${value}%)`;
+}).join('\n')}
+
+1º Atributo: ${state.formData.atributo1}
+2º Atributo: ${state.formData.atributo2}
+3º Atributo: ${state.formData.atributo3}
+
+Como deseja ser percebida: ${state.formData.percepcaoDesejada}
+Como NÃO deseja ser percebida: ${state.formData.percepcaoEvitar}
+Se fosse uma pessoa: ${state.formData.marcaComoPessoa}
+
+APLICAÇÕES
+----------
+Digital: ${state.formData.aplicacoesDigitais.filter(a => a).join(', ')}
+Impresso: ${state.formData.aplicacoesImpressas.filter(a => a).join(', ')}
+Maior visibilidade: ${state.formData.locaisMaiorVisibilidade}
+Considerações: ${state.formData.consideracoesDesign}
+Cores desejadas: ${state.formData.coresDesejadas}
+Cores a evitar: ${state.formData.coresEvitar}
+Elementos a evitar: ${state.formData.elementosEvitar}
+
+CONCORRENTES
+------------
+Diretos: ${state.formData.concorrentesDiretos.filter(c => c).join(', ')}
+Maiores players: ${state.formData.maioresPlayers}
+Diferenciais: ${state.formData.diferenciais}
+Marcas admiradas: ${state.formData.marcasAdmiradas}
+Marcas do segmento: ${state.formData.marcasSegmento}
+Oportunidades: ${state.formData.oportunidades}
+
+ARQUÉTIPO
+---------
+Arquétipo: ${state.formData.arquetipoSelecionado}
+Manifesto: ${state.formData.fraseManifesto}
+
+OBSERVAÇÕES GERAIS
+------------------
+${state.formData.observacoesGerais}
+
+---
+Briefing desenvolvido com base na metodologia de Marcelo Kimura
+Gerado em: ${new Date().toLocaleString('pt-BR')}
+`;
+            
+            const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `briefing-${state.formData.nomeMarca || 'marca'}-${new Date().toISOString().split('T')[0]}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Limpar formulário
+        function limparFormulario() {
+            if (confirm('Tem certeza que deseja limpar todos os dados? Esta ação não pode ser desfeita.')) {
+                localStorage.removeItem('briefingData');
+                location.reload();
+            }
+        }
+
+        // Renderizar aplicação
+        function render() {
+            const app = document.getElementById('app');
+            
+            const tabs = [
+                { id: 'empresa', label: 'Empresa', icon: '🏢' },
+                { id: 'publico', label: 'Público', icon: '👥' },
+                { id: 'atributos', label: 'Atributos', icon: '🎨' },
+                { id: 'aplicacoes', label: 'Aplicações', icon: '🎯' },
+                { id: 'concorrentes', label: 'Concorrentes', icon: '📊' },
+                { id: 'arquetipo', label: 'Arquétipo', icon: '🏆' }
+            ];
+
+            app.innerHTML = `
+                <!-- Header -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 mb-6">
+                    <div class="flex items-center justify-between flex-wrap gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center text-3xl">
+                                📋
+                            </div>
+                            <div>
+                                <h1 class="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                                    Briefing de Identidade Visual
+                                </h1>
+                                <p class="text-gray-600">Formulário Interativo - Preencha as informações</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button
+                                onclick="limparFormulario()"
+                                class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors text-sm"
+                            >
+                                🗑️ Limpar
+                            </button>
+                            <button
+                                onclick="exportarDados()"
+                                class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg hover:opacity-90 transition-opacity"
+                            >
+                                📥 Exportar
+                            </button>
+                        </div>
+                    </div>
+                    ${state.formData.nomeMarca ? `
+                    <div class="mt-4 bg-gradient-to-r from-green-100 to-blue-100 rounded-lg p-3 text-sm">
+                        ✅ Dados salvos automaticamente • Última atualização: ${new Date().toLocaleTimeString('pt-BR')}
+                    </div>
+                    ` : ''}
+                </div>
+
+                <!-- Tabs -->
+                <div class="bg-white rounded-xl shadow-lg mb-6 overflow-hidden">
+                    <div class="flex overflow-x-auto">
+                        ${tabs.map(tab => `
+                            <button
+                                onclick="state.activeTab = '${tab.id}'; render();"
+                                class="flex-1 min-w-max px-6 py-4 flex items-center justify-center gap-2 transition-all ${
+                                    state.activeTab === tab.id
+                                        ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white'
+                                        : 'bg-white text-gray-600 hover:bg-gray-50'
+                                }"
+                            >
+                                <span class="text-xl">${tab.icon}</span>
+                                <span class="font-medium">${tab.label}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    ${renderContent()}
+                </div>
+
+                <!-- Footer -->
+                <div class="mt-8 text-center text-gray-600 text-sm">
+                    <p>Briefing desenvolvido com base na metodologia de Marcelo Kimura</p>
+                    <p class="mt-2">✨ Seus dados são salvos automaticamente no navegador</p>
+                </div>
+            `;
+        }
+
+        function renderContent() {
+            switch(state.activeTab) {
+                case 'empresa':
+                    return renderEmpresa();
+                case 'publico':
+                    return renderPublico();
+                case 'atributos':
+                    return renderAtributos();
+                case 'aplicacoes':
+                    return renderAplicacoes();
+                case 'concorrentes':
+                    return renderConcorrentes();
+                case 'arquetipo':
+                    return renderArquetipo();
+                default:
+                    return '';
+            }
+        }
+
+        function renderEmpresa() {
+            return `
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Informações da Empresa</h2>
+                
+                <div class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Nome da Marca *</label>
+                            <input
+                                type="text"
+                                value="${state.formData.nomeMarca}"
+                                onchange="updateField('nomeMarca', this.value)"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                                placeholder="Digite o nome da marca"
+                            />
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Data da Reunião</label>
+                            <input
+                                type="date"
+                                value="${state.formData.dataReuniao}"
+                                onchange="updateField('dataReuniao', this.value)"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                            />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Tipo de Serviço</label>
+                        <div class="flex gap-4">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input
+                                    type="radio"
+                                    value="design"
+                                    ${state.formData.tipoServico === 'design' ? 'checked' : ''}
+                                    onchange="updateField('tipoServico', this.value)"
+                                    class="w-4 h-4"
+                                />
+                                <span>Design (Nova marca)</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input
+                                    type="radio"
+                                    value="redesign"
+                                    ${state.formData.tipoServico === 'redesign' ? 'checked' : ''}
+                                    onchange="updateField('tipoServico', this.value)"
+                                    class="w-4 h-4"
+                                />
+                                <span>Redesign (Reposicionamento)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-blue-700 mb-4">O QUE a empresa faz?</h3>
+                        <textarea
+                            value="${state.formData.oQueFaz}"
+                            onchange="updateField('oQueFaz', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                            rows="4"
+                            placeholder="Descreva o que a empresa faz, seus produtos/serviços..."
+                        >${state.formData.oQueFaz}</textarea>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2 mt-4">Segmento de Atuação</label>
+                        <input
+                            type="text"
+                            value="${state.formData.segmento}"
+                            onchange="updateField('segmento', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                            placeholder="Ex: Design, Alimentação, Tecnologia, Saúde..."
+                        />
+                    </div>
+
+                    <div class="bg-purple-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-purple-700 mb-4">POR QUE a empresa existe?</h3>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Propósito da Empresa</label>
+                        <textarea
+                            value="${state.formData.propositoExistir}"
+                            onchange="updateField('propositoExistir', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none"
+                            rows="3"
+                            placeholder="Qual o propósito? O que move a empresa além do lucro?"
+                        >${state.formData.propositoExistir}</textarea>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2 mt-4">Motivos para Abrir a Empresa</label>
+                        <textarea
+                            value="${state.formData.motivosAbrir}"
+                            onchange="updateField('motivosAbrir', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none"
+                            rows="3"
+                            placeholder="Qual a história? O que motivou a criação?"
+                        >${state.formData.motivosAbrir}</textarea>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2 mt-4">Significado do Nome</label>
+                        <textarea
+                            value="${state.formData.significadoNome}"
+                            onchange="updateField('significadoNome', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none"
+                            rows="2"
+                            placeholder="Por que esse nome? O que ele significa?"
+                        >${state.formData.significadoNome}</textarea>
+                    </div>
+
+                    <div class="bg-green-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-green-700 mb-4">COMO a empresa faz?</h3>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Métodos, Processos e Recursos</label>
+                        <textarea
+                            value="${state.formData.metodosProcessos}"
+                            onchange="updateField('metodosProcessos', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none"
+                            rows="3"
+                            placeholder="Como funciona? Quais métodos, ferramentas, diferenciais técnicos?"
+                        >${state.formData.metodosProcessos}</textarea>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2 mt-4">Posicionamento de Preço</label>
+                        <input
+                            type="text"
+                            value="${state.formData.posicionamentoPreco}"
+                            onchange="updateField('posicionamentoPreco', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none"
+                            placeholder="Premium? Custo-benefício? Popular?"
+                        />
+                    </div>
+
+                    <div class="bg-yellow-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-yellow-700 mb-4">Objetivos do Projeto</h3>
+                        <textarea
+                            value="${state.formData.objetivoProjeto}"
+                            onchange="updateField('objetivoProjeto', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none"
+                            rows="3"
+                            placeholder="Quais os objetivos deste projeto de identidade visual?"
+                        >${state.formData.objetivoProjeto}</textarea>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2 mt-4">O que é Sucesso para este Projeto?</label>
+                        <textarea
+                            value="${state.formData.sucessoProjeto}"
+                            onchange="updateField('sucessoProjeto', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none"
+                            rows="2"
+                            placeholder="Como você vai saber que o projeto foi um sucesso?"
+                        >${state.formData.sucessoProjeto}</textarea>
+                    </div>
+
+                    <div class="bg-pink-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-pink-700 mb-4">Diferenciais da Marca</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Entrega Racional</label>
+                                <textarea
+                                    value="${state.formData.entregaRacional}"
+                                    onchange="updateField('entregaRacional', this.value)"
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-pink-500 focus:outline-none"
+                                    rows="3"
+                                    placeholder="O que entrega de concreto?"
+                                >${state.formData.entregaRacional}</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Entrega Emocional</label>
+                                <textarea
+                                    value="${state.formData.entregaEmocional}"
+                                    onchange="updateField('entregaEmocional', this.value)"
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-pink-500 focus:outline-none"
+                                    rows="3"
+                                    placeholder="Como faz o cliente se sentir?"
+                                >${state.formData.entregaEmocional}</textarea>
+                            </div>
+                        </div>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2 mt-4">O que Torna a Marca Especial?</label>
+                        <textarea
+                            value="${state.formData.marcaEspecial}"
+                            onchange="updateField('marcaEspecial', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-pink-500 focus:outline-none"
+                            rows="2"
+                            placeholder="Quais os verdadeiros diferenciais?"
+                        >${state.formData.marcaEspecial}</textarea>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2 mt-4">Fraquezas da Empresa</label>
+                        <textarea
+                            value="${state.formData.fraquezas}"
+                            onchange="updateField('fraquezas', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-pink-500 focus:outline-none"
+                            rows="2"
+                            placeholder="O que os concorrentes têm que você não tem?"
+                        >${state.formData.fraquezas}</textarea>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPublico() {
+            return `
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Público-Alvo</h2>
+                
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-purple-700 mb-4">Cliente Ideal - Características</h3>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Perfil do Público</label>
+                        <textarea
+                            value="${state.formData.publicoPerfil}"
+                            onchange="updateField('publicoPerfil', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none mb-4"
+                            rows="3"
+                            placeholder="Quem são? Empreendedores, profissionais liberais, empresas..."
+                        >${state.formData.publicoPerfil}</textarea>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Comportamento</label>
+                        <textarea
+                            value="${state.formData.publicoComportamento}"
+                            onchange="updateField('publicoComportamento', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none mb-4"
+                            rows="3"
+                            placeholder="Como se comportam? O que valorizam?"
+                        >${state.formData.publicoComportamento}</textarea>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Valores</label>
+                        <textarea
+                            value="${state.formData.publicoValores}"
+                            onchange="updateField('publicoValores', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none mb-4"
+                            rows="2"
+                            placeholder="Quais valores são importantes para eles?"
+                        >${state.formData.publicoValores}</textarea>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Estilo de Vida</label>
+                        <textarea
+                            value="${state.formData.publicoEstilo}"
+                            onchange="updateField('publicoEstilo', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none"
+                            rows="2"
+                            placeholder="Como vivem? Hobbies, interesses..."
+                        >${state.formData.publicoEstilo}</textarea>
+                    </div>
+
+                    <div class="bg-blue-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-blue-700 mb-4">Dados Demográficos</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Faixa Etária</label>
+                                <input
+                                    type="text"
+                                    value="${state.formData.publicoIdade}"
+                                    onchange="updateField('publicoIdade', this.value)"
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                                    placeholder="Ex: 25-45 anos"
+                                />
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Gênero</label>
+                                <input
+                                    type="text"
+                                    value="${state.formData.publicoGenero}"
+                                    onchange="updateField('publicoGenero', this.value)"
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                                    placeholder="Masculino, Feminino, Todos..."
+                                />
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Classe Social</label>
+                                <input
+                                    type="text"
+                                    value="${state.formData.publicoClasse}"
+                                    onchange="updateField('publicoClasse', this.value)"
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                                    placeholder="A, B, C..."
+                                />
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Localização</label>
+                                <input
+                                    type="text"
+                                    value="${state.formData.publicoLocalizacao}"
+                                    onchange="updateField('publicoLocalizacao', this.value)"
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                                    placeholder="Região, cidade..."
+                                />
+                            </div>
+                        </div>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2 mt-4">Ocupação</label>
+                        <input
+                            type="text"
+                            value="${state.formData.publicoOcupacao}"
+                            onchange="updateField('publicoOcupacao', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                            placeholder="Profissão, cargo..."
+                        />
+                    </div>
+
+                    <div class="bg-red-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-red-700 mb-4">Dores do Público</h3>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2">O que eles temem?</label>
+                        <textarea
+                            value="${state.formData.publicoTemores}"
+                            onchange="updateField('publicoTemores', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-500 focus:outline-none mb-4"
+                            rows="2"
+                            placeholder="Medos, preocupações..."
+                        >${state.formData.publicoTemores}</textarea>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2">O que está errado atualmente?</label>
+                        <textarea
+                            value="${state.formData.publicoProblemasAtuais}"
+                            onchange="updateField('publicoProblemasAtuais', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-500 focus:outline-none mb-4"
+                            rows="2"
+                            placeholder="Problemas que enfrentam..."
+                        >${state.formData.publicoProblemasAtuais}</textarea>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Por que não estão satisfeitos?</label>
+                        <textarea
+                            value="${state.formData.publicoInsatisfacao}"
+                            onchange="updateField('publicoInsatisfacao', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-500 focus:outline-none mb-4"
+                            rows="2"
+                            placeholder="Insatisfações com soluções atuais..."
+                        >${state.formData.publicoInsatisfacao}</textarea>
+                        
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Como poderia ser melhor?</label>
+                        <textarea
+                            value="${state.formData.publicoComoPoderiaMelhorar}"
+                            onchange="updateField('publicoComoPoderiaMelhorar', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-500 focus:outline-none"
+                            rows="2"
+                            placeholder="O que falta no mercado..."
+                        >${state.formData.publicoComoPoderiaMelhorar}</textarea>
+                    </div>
+
+                    <div class="bg-green-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-green-700 mb-4">Principal Dor Resolvida</h3>
+                        <textarea
+                            value="${state.formData.principalDor}"
+                            onchange="updateField('principalDor', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none"
+                            rows="3"
+                            placeholder="Qual a principal dor que sua marca resolve?"
+                        >${state.formData.principalDor}</textarea>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAtributos() {
+            const labels = {
+                seria_divertida: ['Séria', 'Divertida'],
+                acessivel_exclusiva: ['Acessível', 'Exclusiva'],
+                tradicional_moderna: ['Tradicional', 'Moderna'],
+                feminina_masculina: ['Feminina', 'Masculina'],
+                jovem_madura: ['Jovem', 'Madura'],
+                discreta_ousada: ['Discreta', 'Ousada'],
+                tecnica_intuitiva: ['Técnica', 'Intuitiva'],
+                corporativa_descontraida: ['Corporativa', 'Descontraída'],
+                luxuosa_popular: ['Luxuosa', 'Popular'],
+                artesanal_industrial: ['Artesanal', 'Industrial'],
+                delicada_robusta: ['Delicada', 'Robusta'],
+                rebelde_disciplinada: ['Rebelde', 'Disciplinada']
+            };
+
+            return `
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Termômetro de Atributos</h2>
+                <p class="text-gray-600 mb-6">Arraste os controles para posicionar cada atributo da marca</p>
+                
+                <div class="space-y-4">
+                    ${Object.entries(state.formData.atributos).map(([key, value]) => `
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="flex justify-between text-sm font-medium text-gray-700 mb-2">
+                                <span>${labels[key][0]}</span>
+                                <span class="text-blue-600 font-bold">${value}%</span>
+                                <span>${labels[key][1]}</span>
+                            </div>
+                            <input
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="${value}"
+                                oninput="updateField('atributos.${key}', parseInt(this.value))"
+                                class="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                            />
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="bg-gradient-to-r from-pink-100 to-purple-100 rounded-xl p-6 mt-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">3 Atributos Principais</h3>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">1º Atributo</label>
+                            <input
+                                type="text"
+                                value="${state.formData.atributo1}"
+                                onchange="updateField('atributo1', this.value)"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-pink-500 focus:outline-none"
+                                placeholder="Ex: Moderna"
+                            />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">2º Atributo</label>
+                            <input
+                                type="text"
+                                value="${state.formData.atributo2}"
+                                onchange="updateField('atributo2', this.value)"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none"
+                                placeholder="Ex: Criativa"
+                            />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">3º Atributo</label>
+                            <input
+                                type="text"
+                                value="${state.formData.atributo3}"
+                                onchange="updateField('atributo3', this.value)"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                                placeholder="Ex: Acolhedora"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 rounded-xl p-6 mt-6">
+                    <h3 class="text-xl font-bold text-blue-700 mb-4">Como deseja que a marca seja percebida?</h3>
+                    <textarea
+                        value="${state.formData.percepcaoDesejada}"
+                        onchange="updateField('percepcaoDesejada', this.value)"
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                        rows="3"
+                        placeholder="Quais qualidades gostaria associadas à marca?"
+                    >${state.formData.percepcaoDesejada}</textarea>
+                </div>
+
+                <div class="bg-yellow-50 rounded-xl p-6 mt-6">
+                    <h3 class="text-xl font-bold text-yellow-700 mb-4">Como NÃO deseja que a marca seja percebida?</h3>
+                    <textarea
+                        value="${state.formData.percepcaoEvitar}"
+                        onchange="updateField('percepcaoEvitar', this.value)"
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none"
+                        rows="3"
+                        placeholder="Que sentimentos/atributos deseja evitar?"
+                    >${state.formData.percepcaoEvitar}</textarea>
+                </div>
+
+                <div class="bg-purple-50 rounded-xl p-6 mt-6">
+                    <h3 class="text-xl font-bold text-purple-700 mb-4">Se a marca fosse uma pessoa, como seria?</h3>
+                    <textarea
+                        value="${state.formData.marcaComoPessoa}"
+                        onchange="updateField('marcaComoPessoa', this.value)"
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none"
+                        rows="4"
+                        placeholder="Descreva a personalidade, estilo, referências..."
+                    >${state.formData.marcaComoPessoa}</textarea>
+                </div>
+            `;
+        }
+
+        function renderAplicacoes() {
+            return `
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Aplicações da Marca</h2>
+                
+                <div class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6">
+                            <h3 class="text-2xl font-bold text-blue-700 mb-4">💻 Aplicações Digitais</h3>
+                            ${state.formData.aplicacoesDigitais.map((app, idx) => `
+                                <div class="mb-3">
+                                    <label class="block text-sm font-bold text-gray-700 mb-1">${idx + 1}.</label>
+                                    <input
+                                        type="text"
+                                        value="${app}"
+                                        onchange="updateArray('aplicacoesDigitais', ${idx}, this.value)"
+                                        class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                                        placeholder="${idx === 0 ? 'Ex: Website / Portfolio' : ''}"
+                                    />
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-xl p-6">
+                            <h3 class="text-2xl font-bold text-pink-700 mb-4">🖨️ Aplicações Impressas</h3>
+                            ${state.formData.aplicacoesImpressas.map((app, idx) => `
+                                <div class="mb-3">
+                                    <label class="block text-sm font-bold text-gray-700 mb-1">${idx + 1}.</label>
+                                    <input
+                                        type="text"
+                                        value="${app}"
+                                        onchange="updateArray('aplicacoesImpressas', ${idx}, this.value)"
+                                        class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-pink-500 focus:outline-none"
+                                        placeholder="${idx === 0 ? 'Ex: Cartão de Visitas' : ''}"
+                                    />
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-purple-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-purple-700 mb-3">Onde a marca terá maior visibilidade?</h3>
+                        <textarea
+                            value="${state.formData.locaisMaiorVisibilidade}"
+                            onchange="updateField('locaisMaiorVisibilidade', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none"
+                            rows="2"
+                            placeholder="Ex: Redes sociais, site, e-mail..."
+                        >${state.formData.locaisMaiorVisibilidade}</textarea>
+                    </div>
+
+                    <div class="bg-green-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-green-700 mb-3">Considerações de Design</h3>
+                        <textarea
+                            value="${state.formData.consideracoesDesign}"
+                            onchange="updateField('consideracoesDesign', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none"
+                            rows="3"
+                            placeholder="Requisitos técnicos, legibilidade, adaptações necessárias..."
+                        >${state.formData.consideracoesDesign}</textarea>
+                    </div>
+
+                    <div class="bg-yellow-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-yellow-700 mb-4">Preferências de Cores</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Cores Desejadas</label>
+                                <input
+                                    type="text"
+                                    value="${state.formData.coresDesejadas}"
+                                    onchange="updateField('coresDesejadas', this.value)"
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none"
+                                    placeholder="Quais cores gostaria de ver?"
+                                />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Cores a Evitar</label>
+                                <input
+                                    type="text"
+                                    value="${state.formData.coresEvitar}"
+                                    onchange="updateField('coresEvitar', this.value)"
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none"
+                                    placeholder="Quais cores não deseja?"
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-red-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-red-700 mb-3">Elementos a Evitar</h3>
+                        <textarea
+                            value="${state.formData.elementosEvitar}"
+                            onchange="updateField('elementosEvitar', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-500 focus:outline-none"
+                            rows="2"
+                            placeholder="Símbolos, formas ou elementos que não devem aparecer..."
+                        >${state.formData.elementosEvitar}</textarea>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderConcorrentes() {
+            return `
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Análise de Concorrentes</h2>
+                
+                <div class="space-y-6">
+                    <div class="bg-red-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-red-700 mb-4">Principais Concorrentes Diretos</h3>
+                        ${state.formData.concorrentesDiretos.map((conc, idx) => `
+                            <div class="mb-3">
+                                <label class="block text-sm font-bold text-gray-700 mb-1">${idx + 1}. Concorrente</label>
+                                <input
+                                    type="text"
+                                    value="${conc}"
+                                    onchange="updateArray('concorrentesDiretos', ${idx}, this.value)"
+                                    class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-red-500 focus:outline-none"
+                                    placeholder="Nome do concorrente"
+                                />
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="bg-blue-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-blue-700 mb-3">Maiores Players do Mercado</h3>
+                        <textarea
+                            value="${state.formData.maioresPlayers}"
+                            onchange="updateField('maioresPlayers', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                            rows="3"
+                            placeholder="Empresas de destaque no segmento..."
+                        >${state.formData.maioresPlayers}</textarea>
+                    </div>
+
+                    <div class="bg-green-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-green-700 mb-3">Seus Diferenciais Competitivos</h3>
+                        <textarea
+                            value="${state.formData.diferenciais}"
+                            onchange="updateField('diferenciais', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none"
+                            rows="4"
+                            placeholder="O que te diferencia dos concorrentes?"
+                        >${state.formData.diferenciais}</textarea>
+                    </div>
+
+                    <div class="bg-purple-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-purple-700 mb-3">Marcas que Admira (fora do segmento)</h3>
+                        <textarea
+                            value="${state.formData.marcasAdmiradas}"
+                            onchange="updateField('marcasAdmiradas', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none"
+                            rows="3"
+                            placeholder="Quais marcas admira e por quê?"
+                        >${state.formData.marcasAdmiradas}</textarea>
+                    </div>
+
+                    <div class="bg-pink-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-pink-700 mb-3">Marcas que Admira (dentro do segmento)</h3>
+                        <textarea
+                            value="${state.formData.marcasSegmento}"
+                            onchange="updateField('marcasSegmento', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-pink-500 focus:outline-none"
+                            rows="3"
+                            placeholder="Referências dentro do seu mercado..."
+                        >${state.formData.marcasSegmento}</textarea>
+                    </div>
+
+                    <div class="bg-yellow-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-yellow-700 mb-3">Oportunidades Identificadas</h3>
+                        <textarea
+                            value="${state.formData.oportunidades}"
+                            onchange="updateField('oportunidades', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none"
+                            rows="3"
+                            placeholder="Gaps no mercado, necessidades não atendidas..."
+                        >${state.formData.oportunidades}</textarea>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderArquetipo() {
+            return `
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Arquétipo de Marca</h2>
+                
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-r from-pink-100 via-purple-100 to-blue-100 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-purple-700 mb-4">Qual o Arquétipo Principal?</h3>
+                        <select
+                            value="${state.formData.arquetipoSelecionado}"
+                            onchange="updateField('arquetipoSelecionado', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none mb-4"
+                        >
+                            <option value="">Selecione um arquétipo...</option>
+                            <option value="inocente" ${state.formData.arquetipoSelecionado === 'inocente' ? 'selected' : ''}>🌟 O Inocente - Busca o paraíso</option>
+                            <option value="explorador" ${state.formData.arquetipoSelecionado === 'explorador' ? 'selected' : ''}>🧭 O Explorador - Representa independência</option>
+                            <option value="sabio" ${state.formData.arquetipoSelecionado === 'sabio' ? 'selected' : ''}>📚 O Sábio - Busca aprendizado e sabedoria</option>
+                            <option value="heroi" ${state.formData.arquetipoSelecionado === 'heroi' ? 'selected' : ''}>🦸 O Herói - Supera desafios</option>
+                            <option value="fora-da-lei" ${state.formData.arquetipoSelecionado === 'fora-da-lei' ? 'selected' : ''}>⚡ O Fora da Lei - Quebra regras</option>
+                            <option value="mago" ${state.formData.arquetipoSelecionado === 'mago' ? 'selected' : ''}>🌟 O Mago - Transforma realidades</option>
+                            <option value="cara-comum" ${state.formData.arquetipoSelecionado === 'cara-comum' ? 'selected' : ''}>🤝 O Cara Comum - Pertencimento</option>
+                            <option value="amante" ${state.formData.arquetipoSelecionado === 'amante' ? 'selected' : ''}>💝 O Amante - Paixão e beleza</option>
+                            <option value="bobo" ${state.formData.arquetipoSelecionado === 'bobo' ? 'selected' : ''}>🎭 O Bobo da Corte - Diversão</option>
+                            <option value="prestativo" ${state.formData.arquetipoSelecionado === 'prestativo' ? 'selected' : ''}>🤲 O Prestativo - Serve aos outros</option>
+                            <option value="criador" ${state.formData.arquetipoSelecionado === 'criador' ? 'selected' : ''}>🎨 O Criador - Cria e inova</option>
+                            <option value="governante" ${state.formData.arquetipoSelecionado === 'governante' ? 'selected' : ''}>👑 O Governante - Estrutura e ordem</option>
+                        </select>
+                        
+                        <p class="text-sm text-gray-600">
+                            Dica: Identifique qual arquétipo melhor representa a personalidade e comportamento da marca
+                        </p>
+                    </div>
+
+                    <div class="bg-yellow-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-yellow-700 mb-4">Frase Manifesto</h3>
+                        <textarea
+                            value="${state.formData.fraseManifesto}"
+                            onchange="updateField('fraseManifesto', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none"
+                            rows="3"
+                            placeholder="Uma frase que represente a essência da marca..."
+                        >${state.formData.fraseManifesto}</textarea>
+                    </div>
+
+                    <div class="bg-blue-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-blue-700 mb-4">Observações Gerais</h3>
+                        <textarea
+                            value="${state.formData.observacoesGerais}"
+                            onchange="updateField('observacoesGerais', this.value)"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                            rows="5"
+                            placeholder="Insights, histórias, informações adicionais relevantes para o projeto..."
+                        >${state.formData.observacoesGerais}</textarea>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Inicializar aplicação
+        loadFromLocalStorage();
+        render();
+    </script>
+</body>
+</html>
+                
